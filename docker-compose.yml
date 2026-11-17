@@ -1,0 +1,9 @@
+services:
+  shifter:
+    image: 
+fantajim/shifter
+:
+os_1
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
