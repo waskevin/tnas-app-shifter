@@ -48,7 +48,6 @@ docker run -d --name shifter --restart unless-stopped -p 5000:5000 \
 - 上游：https://github.com/TobySuch/Shifter
 - 镜像：https://hub.docker.com/r/fantajim/shifter
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
