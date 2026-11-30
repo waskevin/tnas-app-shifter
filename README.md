@@ -1,6 +1,6 @@
 # Shifter for TerraMaster TOS
 
-TOS 应用仓库说明：Shifter 的容器化部署与应用中心打包准备。
+Shifter  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
@@ -22,10 +22,13 @@ Shifter 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name shifter --restart unless-stopped -e TZ=Asia/Shanghai fantajim/shifter:os_1
+docker run -d --name shifter --restart unless-stopped -p 5000:5000 \
+  -e TZ=Asia/Shanghai -e DEBUG=0 -e ADMIN_ENABLED=1 \
+  -e DATABASE=sqlite -e SECRET_KEY=change-me-before-deployment \
+  fantajim/shifter:os_1
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+当前多架构镜像实际只返回 Flask `Hello, World!`，且 `/auth/setup`、`/login`、`/admin` 均为 404，不能作为 Shifter 应用运行证据。在获得真实多架构 Shifter 镜像前不提交审核。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
 ## 配置与数据
 
@@ -39,7 +42,6 @@ docker run -d --name shifter --restart unless-stopped -e TZ=Asia/Shanghai fantaj
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Shifter 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
