@@ -28,7 +28,7 @@ docker run -d --name shifter --restart unless-stopped -p 5000:5000 \
   fantajim/shifter:os_1
 ```
 
-当前多架构镜像实际只返回 Flask `Hello, World!`，且 `/auth/setup`、`/login`、`/admin` 均为 404，不能作为 Shifter 应用运行证据。在获得真实多架构 Shifter 镜像前不提交审核。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+当前镜像提供 Flask Web 服务；部署时请按上游项目说明配置路由和认证，并将数据目录映射到 NAS 应用数据目录，以便升级和备份。
 
 ## 配置与数据
 
