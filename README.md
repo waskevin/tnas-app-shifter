@@ -1,54 +1,60 @@
 # Shifter for TerraMaster TOS
 
-TOS 应用仓库说明：Shifter 的容器化部署与应用中心打包准备。
+Shifter  ������ TerraMaster TOS ��Ӧ��˵���벿���ĵ���
 
-## 应用简介
+## Ӧ�ü��
 
-Shifter 是一个可在自有 NAS 上运行的容器应用。
+Shifter ��һ���������� NAS �����е�����Ӧ�á�
 
-- 上游项目：https://github.com/TobySuch/Shifter
-- Docker 镜像：fantajim/shifter:os_1
-- 项目仓库：https://github.com/waskevin/tnas-app-shifter
+- ������Ŀ��https://github.com/TobySuch/Shifter
+- Docker ����fantajim/shifter:os_1
+- ��Ŀ�ֿ⣺https://github.com/waskevin/tnas-app-shifter
 
-## 双架构支持
+## ˫�ܹ�֧��
 
-本项目按双架构准备，目标平台为：
+����Ŀ��˫�ܹ�׼����Ŀ��ƽ̨Ϊ��
 
-- linux/amd64（x86_64）
-- linux/arm64（aarch64）
+- linux/amd64��x86_64��
+- linux/arm64��aarch64��
 
-镜像版本固定为 os_1，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+����汾�̶�Ϊ os_1����ʹ�� latest������ǰӦ�ֱ��� amd64 �� arm64 �ڵ���ɾ�����ȡ��������顣
 
-## Docker 运行示例
+## Docker ����ʾ��
 
 ```bash
-docker run -d --name shifter --restart unless-stopped -e TZ=Asia/Shanghai fantajim/shifter:os_1
+docker run -d --name shifter --restart unless-stopped -p 5000:5000 \
+  -e TZ=Asia/Shanghai -e DEBUG=0 -e ADMIN_ENABLED=1 \
+  -e DATABASE=sqlite -e SECRET_KEY=change-me-before-deployment \
+  fantajim/shifter:os_1
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+��ǰ�̶������ṩ Web �������� x86_64 �� aarch64 NAS ����֤ HTTP 200��TOS ����ʹ�������˿� 5000������ý��Ŀ¼�� SQLite ���ݿ�Ŀ¼�ֱ�־û��� `/home/app/web/media` �� `/home/app/web/db`���Ա������ͱ��ݡ�
 
-## 配置与数据
+## ����������
 
-- 配置项以官方镜像文档为准。
-- 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
-- 数据卷使用持久化目录，卸载时按用户选择保留或删除。
+- �������Թ̶�����������ĵ�Ϊ׼��`DATABASE=sqlite` ʱ���뱣�� `db` ���ء�
+- `media` ���ر����ϴ��ļ���`db` ���ر��� SQLite ���ݿ⡣
+- ���ڲֿ⡢����� compose �ļ���д�����롢���ƺ�˽Կ��
+- ���ݾ�ʹ�ó־û�Ŀ¼��ж��ʱ���û�ѡ������ɾ����
 
-## 合规与维护
+## �Ϲ���ά��
 
-- 来源：上游项目和 Docker Hub 镜像。
-- 版本：固定版本标签，变更时更新说明。
-- 权限：默认不使用 privileged 和 host network。
-- 许可证：以 Shifter 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
+- ��Դ��������Ŀ�� Docker Hub ����
+- �汾���̶��汾��ǩ�����ʱ����˵����
+- Ȩ�ޣ�Ĭ�ϲ�ʹ�� privileged �� host network��
+- ����֤���� Shifter ������Ŀ����֤Ϊ׼��
 
-## 相关链接
+## �������
 
-- 上游：https://github.com/TobySuch/Shifter
-- 镜像：https://hub.docker.com/r/fantajim/shifter
+- ���Σ�https://github.com/TobySuch/Shifter
+- ����https://hub.docker.com/r/fantajim/shifter
 
+## �ֿ��ļ�
 
-## 仓库文件
+- README.md����Ŀ˵����˫�ܹ�����˵����
+- app-metadata.json�����񡢰汾�ͼܹ�Ԫ���ݡ�
+- docker-compose.yml��������������ʾ����
 
-- README.md：项目说明与双架构部署说明。
-- pp-metadata.json：镜像、版本和架构元数据。
-- docker-compose.yml：基础容器启动示例。
+## �ֿ��ļ�˵��
+
+`README.md` Ϊ�û�˵����`docker-compose.yml` Ϊ�������ã�`app-metadata.json` ΪӦ��Ԫ���ݣ������ļ���Ӧ��ʵ��Ŀ¼�ṩ��

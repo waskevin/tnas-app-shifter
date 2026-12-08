@@ -1,0 +1,15 @@
+services:
+  shifter:
+    image: fantajim/shifter:os_1
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./media:/home/app/web/media
+      - ./db:/home/app/web/db
+    environment:
+      TZ: Asia/Shanghai
+      DEBUG: "0"
+      ADMIN_ENABLED: "1"
+      DATABASE: sqlite
+      SECRET_KEY: change-me-before-deployment

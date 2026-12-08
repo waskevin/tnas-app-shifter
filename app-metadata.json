@@ -1,0 +1,13 @@
+{
+  "name": "Shifter",
+  "source": "https://github.com/TobySuch/Shifter",
+  "docker_image": "fantajim/shifter:os_1",
+  "version": "os_1",
+  "package_version": "1.0.1",
+  "repository": "https://github.com/waskevin/tnas-app-shifter",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Shifter container application prepared for TerraMaster TOS"
+}
